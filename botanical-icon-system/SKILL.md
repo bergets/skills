@@ -12,6 +12,7 @@ This skill codifies the visual spec and workflow for creating cohesive engraved 
 Instead of recoloring the same `BrandFlower` for every product, `kohl.design` owns a **Botanical Specimen Family**:
 - `BrandFlower` (Chrysanthemum) is reserved for `kohl.design` as the parent studio mark. **Never redraw, trace over, or simplify the original `BrandFlower` geometry**—always use its canonical SVG paths untouched.
 - Each sibling product claims its own distinct botanical specimen drawn in the same calm, engraved editorial craft.
+- **Stemless Botanicals (Top-Down or Side Profile)**: Focus on the flower, blossom, or leaf itself with **no bare stem**, centered cleanly in the squircle. Both top-down radial blooms and side-profile blossoms/leaves work great—mixing perspectives gives stronger silhouette variety across products.
 - **Single Engraved Mark Everywhere**: Use the same engraved botanical drawing across all sizes (`512px`, `192px`, `180px`, `32px`, `16px`). Do **not** create heavy solid-filled "micro" silhouette variants—keep the airy linework consistent everywhere.
 
 ## Canonical Icon Spec
@@ -23,11 +24,11 @@ Every product icon MUST adhere to these exact geometric and token rules:
    - Web/SVG squircle: `<rect width="512" height="512" rx="112" fill="BG" />`.
    - `apple-touch-icon.png` (`180×180`): Full bleed (`rx="0"`), since iOS applies its own squircle mask.
 2. **Optical Safe Area**:
-   - Keep artwork centered within `x: 96..416`, `y: 88..424` (~65%–70% of the tile) so marks breathe inside both squircle and circular masks.
+   - Center the botanical mark at `(256, 256)` within `x/y: 76..436` (~65%–70% of the tile) so it matches `BrandFlower`'s exact footprint inside both squircle and circular masks.
 3. **Linework Weights (512px space)**:
-   - Primary stem / outer contour: `stroke-width="9"` to `"10"`, `stroke-linecap="round"`, `stroke-linejoin="round"`, `fill="none"`.
-   - Secondary internal veins / ribs: `stroke-width="4.5"` to `"5.5"`, `opacity="0.65"`–`"0.72"`.
-   - Keep total path count restrained (8–15 clean Bezier paths)—engraved and editorial, never cluttered clipart.
+   - Primary petal / leaf contours: `stroke-width="8"` to `"9"`, `stroke-linecap="round"`, `stroke-linejoin="round"`, `fill="none"`.
+   - Secondary internal veins / stamen rays: `stroke-width="4"` to `"5.5"`, `opacity="0.55"`–`"0.72"`.
+   - Keep geometry clean and airy—engraved and editorial, never cluttered clipart.
 4. **Token-Locked Color Palettes**:
    Use only approved high-contrast pairs from `kohl-design`:
    - **Pine & Cream**: `#005243` bg / `#F2F7F5` fg (`pine-600` / `pine-50`)
@@ -45,11 +46,11 @@ Every product icon MUST adhere to these exact geometric and token rules:
 Before drawing a new specimen, check `kohl-design/components/botanicals/herbarium.ts` (and preview live at `/design-system/icon-studio`):
 - **Claimed**:
   - `chrysanthemum` — `kohl.design` (Pine & Cream — original `BrandFlower`)
-  - `olive-sprig` — `Köhlisar` (Deep Pine & Blush)
-  - `night-poppy` — `Kohlala` (Blush & Deep Crimson)
-  - `quill-leaf` — `Kohl Quotes` (Deep Crimson & Blush)
-  - `ginkgo-fan` — `kohl-canvas` (Cream & Deep Pine)
-- **Ready to claim**: `fig-leaf`, `fern-frond`, `oak-acorn`, `pine-cone`, `clover`.
+  - `olive-blossom` — `Köhlisar` (Deep Pine & Blush)
+  - `night-poppy` — `Kohlala` (Blush & Deep Crimson — side-profile stemless blossom)
+  - `quill-leaf` — `Kohl Quotes` (Deep Crimson & Blush — feather-leaf with short quill nib)
+  - `water-lily` — `kohl-canvas` (Cream & Deep Pine)
+- **Ready to claim**: `wood-anemone`, `wild-rose`, `star-magnolia`, `camellia`, `clover-rosette`.
 
 ## Workflow: Adding a Product Icon
 
